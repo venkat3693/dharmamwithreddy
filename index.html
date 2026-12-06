@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHARMAMWITHREDDY.TECH | Dharmam • Nyayam • Discipline • Tech</title>
+
+  <!-- Google Fonts: Space Grotesk, Syne, Inter, JetBrains Mono & Noto Sans Telugu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Telugu:wght@500;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            syne: ['Syne', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            telugu: ['Noto Sans Telugu', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050507',
+            charcoal: '#0E0E12',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3D060',
+              amber: '#F59E0B',
+              dark: '#997A15'
+            },
+            ember: '#DC2626'
+          },
+          boxShadow: {
+            'gold-glow': '0 0 32px -4px rgba(212, 175, 55, 0.4)',
+            'gold-sm': '0 0 16px -3px rgba(212, 175, 55, 0.28)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #060608;
+      color: #F4F4F6;
+      overflow-x: hidden;
+    }
+
+    .bg-noise {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FFF3B8 0%, #D4AF37 45%, #F59E0B 80%, #B45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-panel {
+      background: rgba(14, 14, 18, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .glass-panel-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .glass-panel-hover:hover {
+      border-color: rgba(212, 175, 55, 0.58);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.85), 0 0 28px -5px rgba(212, 175, 55, 0.24);
+    }
+
+    .tilt-content {
+      transform: translateZ(24px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060608;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    #hero-canvas-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
+    }
+
+    @keyframes divineAura {
+      0%, 100% { opacity: 0.22; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.36; transform: translate(-50%, -50%) scale(1.04); }
+    }
+    .sriram-backdrop {
+      animation: divineAura 7s ease-in-out infinite;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+    }
+    .pulse-gold {
+      animation: pulseGold 2.8s infinite;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- ==================== GLASSMORPHIC FLOATING NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-4">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3.5 flex items-center justify-between shadow-2xl">
+      <!-- Official Dharmam Crest Brand Logo (Dharma Chakra + Scales of Justice + Kodanda + Tech Circuits — No 'D' or Tilak) -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-light via-gold to-amber-700 p-[1.5px] shadow-gold-sm group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center p-1">
+            <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="navGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF3B8" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#B45309" />
+                </linearGradient>
+              </defs>
+              <!-- Outer Tech Circuit Arcs -->
+              <path d="M22 44 A44 44 0 0 1 44 20" stroke="#F3D060" stroke-width="2" stroke-linecap="round" />
+              <path d="M98 44 A44 44 0 0 0 76 20" stroke="#F3D060" stroke-width="2" stroke-linecap="round" />
+              <path d="M22 76 A44 44 0 0 0 44 100" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+              <path d="M98 76 A44 44 0 0 1 76 100" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+              <!-- Scales of Justice (Nyaya) at Top -->
+              <line x1="60" y1="8" x2="60" y2="23" stroke="url(#navGoldGrad)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="46" y1="12" x2="74" y2="12" stroke="url(#navGoldGrad)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M42 18 Q46 23 50 18 Z" fill="#F3D060" />
+              <path d="M70 18 Q74 23 78 18 Z" fill="#F3D060" />
+              <!-- Central Dharma Chakra -->
+              <circle cx="60" cy="62" r="30" stroke="url(#navGoldGrad)" stroke-width="4.5" />
+              <circle cx="60" cy="62" r="6" fill="url(#navGoldGrad)" />
+              <g stroke="url(#navGoldGrad)" stroke-width="2" stroke-linecap="round">
+                <line x1="60" y1="32" x2="60" y2="92" />
+                <line x1="30" y1="62" x2="90" y2="62" />
+                <line x1="39" y1="41" x2="81" y2="83" />
+                <line x1="81" y1="41" x2="39" y2="83" />
+                <line x1="45" y1="35" x2="75" y2="89" />
+                <line x1="75" y1="35" x2="45" y2="89" />
+              </g>
+              <!-- Kodanda Bow & Arrow Across Center -->
+              <path d="M24 50 Q60 36 96 50" stroke="#F59E0B" stroke-width="2.4" fill="none" stroke-linecap="round" />
+              <line x1="16" y1="62" x2="104" y2="62" stroke="#FFF3B8" stroke-width="2.8" stroke-linecap="round" />
+              <polygon points="107,62 99,57 99,67" fill="#FFF3B8" />
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-sm sm:text-base md:text-lg tracking-wider text-white leading-none">
+            DHARMAMWITHREDDY<span class="text-gold">.TECH</span>
+          </span>
+          <span class="font-telugu text-[10px] sm:text-[11px] tracking-wide text-gold-light/90 mt-1 flex items-center gap-1.5">
+            <span>ధర్మాన్ని ఆచరించండి</span>
+            <span class="text-zinc-600">•</span>
+            <span class="font-mono text-zinc-400">@dharmam_with_reddy</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#about-reddy" class="hover:text-gold transition-colors">Naa Gurinchi</a>
+        <a href="#pillars" class="hover:text-gold transition-colors">Core Pillars</a>
+        <a href="#simulator" class="hover:text-gold transition-colors">Protocol</a>
+        <a href="#connect" class="hover:text-gold transition-colors">Connect</a>
+      </div>
+
+      <!-- Right Actions: Instagram + Inner Circle -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="https://www.instagram.com/dharmam_with_reddy/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl border border-gold/50 bg-gold/10 text-gold hover:bg-gold hover:text-obsidian text-xs sm:text-sm font-semibold transition-all shadow-gold-sm">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>@dharmam_with_reddy</span>
+        </a>
+
+        <a href="#connect"
+           class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold via-amber-400 to-gold-amber text-obsidian font-display font-bold text-xs sm:text-sm hover:brightness-110 transition-all shadow-gold-sm">
+          Inner Circle
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO SECTION (CLEAN, SPACIOUS & FOCUSED) ==================== -->
+  <section id="top" class="relative min-h-screen flex items-center justify-center pt-28 pb-20 overflow-hidden">
+    <!-- Subtle Ambient Golden Glow Backdrop -->
+    <div class="pointer-events-none absolute inset-0 z-[1] overflow-hidden flex items-center justify-center select-none">
+      <div class="sriram-backdrop absolute top-1/2 left-1/2 w-[560px] h-[560px] sm:w-[780px] sm:h-[780px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.16)_0%,rgba(212,175,55,0.06)_48%,transparent_72%)] blur-3xl"></div>
+    </div>
+
+    <!-- Interactive Full-Viewport Three.js Canvas -->
+    <div id="hero-canvas-container" class="absolute inset-0 z-[2] cursor-grab active:cursor-grabbing"></div>
+
+    <!-- Soft Vignette for Crisp Foreground Contrast -->
+    <div class="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,rgba(6,6,8,0.28)_0%,#060608_88%)]"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-36 z-10 bg-gradient-to-t from-obsidian to-transparent"></div>
+
+    <!-- Clean Hero Foreground Content -->
+    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 w-full flex flex-col items-center text-center pointer-events-none">
+      
+      <!-- Sacred Motto Pill -->
+      <div class="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel border-gold/30 mb-7">
+        <span class="w-2 h-2 rounded-full bg-gold pulse-gold"></span>
+        <span class="font-telugu text-xs sm:text-sm font-bold tracking-wide text-gold">
+          ధర్మాన్ని ఆచరించండి
+        </span>
+        <span class="text-zinc-600">•</span>
+        <span class="text-[11px] font-mono tracking-[0.2em] text-zinc-300 uppercase">
+          Dharmam • Law • Tech
+        </span>
+      </div>
+
+      <!-- Main Hero Headline -->
+      <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.06] max-w-4xl mb-6">
+        MASTER YOUR <span class="text-gold-gradient">DHARMA.</span><br />
+        BUILD YOUR EMPIRE.
+      </h1>
+
+      <!-- Clean Subheadline -->
+      <p class="text-zinc-300 text-base sm:text-lg md:text-xl max-w-xl leading-relaxed mb-10 font-normal">
+        Unfiltered frameworks on relentless self-mastery, Nyaya, and modern digital execution by 
+        <span class="text-white font-semibold">@dharmam_with_reddy</span>.
+      </p>
+
+      <!-- Hero CTA Buttons -->
+      <div class="pointer-events-auto flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-10">
+        <a href="#about-reddy"
+           class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-amber text-obsidian font-display font-bold text-sm sm:text-base tracking-wide hover:scale-[1.02] transition-all shadow-gold-glow flex items-center justify-center gap-2">
+          <span>Naa Gurinchi (About Reddy)</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/dharmam_with_reddy/" target="_blank" rel="noopener noreferrer"
+           class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel hover:border-gold/60 text-white font-display font-semibold text-sm sm:text-base tracking-wide transition-all flex items-center justify-center gap-2.5">
+          <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram (@dharmam_with_reddy)</span>
+        </a>
+      </div>
+
+      <!-- Compact 3D Mode Switcher -->
+      <div class="pointer-events-auto inline-flex items-center gap-1 glass-panel p-1.5 rounded-2xl border border-gold/25 shadow-xl">
+        <button onclick="setSceneMode('dharma')" id="btn-mode-dharma"
+                class="mode-btn px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider transition-all bg-gold text-obsidian shadow-gold-sm">
+          Dharmam Crest
+        </button>
+        <button onclick="setSceneMode('focus')" id="btn-mode-focus"
+                class="mode-btn px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider transition-all text-zinc-400 hover:text-white">
+          Nyaya Focus
+        </button>
+        <button onclick="setSceneMode('tech')" id="btn-mode-tech"
+                class="mode-btn px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider transition-all text-zinc-400 hover:text-white">
+          Tech Flow
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT REDDY / NAA GURINCHI FLAGSHIP SECTION ==================== -->
+  <section id="about-reddy" class="relative py-24 sm:py-32 border-t border-zinc-900 bg-obsidian overflow-hidden">
+    <div class="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-gold/5 rounded-full blur-[130px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/25 mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <span class="text-xs font-mono font-semibold tracking-[0.2em] text-gold uppercase">
+              NAA GURINCHI // THE MAN BEHIND THE MISSION
+            </span>
+          </div>
+          <h2 class="font-syne font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
+            WHO IS <span class="text-gold-gradient">REDDY?</span>
+          </h2>
+        </div>
+        <p class="text-zinc-400 font-mono text-xs sm:text-sm max-w-md border-l-2 border-gold pl-4">
+          "Tech ni build cheyadam oka art ayithe, mana character &amp; dharmam ni kapadukovadam mana баధ్యత."
+        </p>
+      </div>
+
+      <!-- Main 12-Column Biography & 3D Dossier Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-20">
+        
+        <!-- Left 5 Cols: 3D Interactive Founder Dossier Card -->
+        <div class="lg:col-span-5">
+          <div class="tilt-card glass-panel glass-panel-hover rounded-3xl p-7 sm:p-8 border border-gold/30 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-44 h-44 bg-gold/15 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="tilt-content">
+              <div class="flex items-center justify-between pb-5 mb-6 border-b border-zinc-800/90">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-light via-gold to-amber-700 p-[2px] shadow-gold-sm shrink-0">
+                    <div class="w-full h-full bg-obsidian rounded-[14px] flex items-center justify-center p-1.5">
+                      <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 44 A44 44 0 0 1 44 20" stroke="#F3D060" stroke-width="2.2" stroke-linecap="round" />
+                        <path d="M98 44 A44 44 0 0 0 76 20" stroke="#F3D060" stroke-width="2.2" stroke-linecap="round" />
+                        <line x1="60" y1="8" x2="60" y2="23" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="46" y1="12" x2="74" y2="12" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" />
+                        <path d="M42 18 Q46 23 50 18 Z" fill="#F3D060" />
+                        <path d="M70 18 Q74 23 78 18 Z" fill="#F3D060" />
+                        <circle cx="60" cy="62" r="30" stroke="#D4AF37" stroke-width="4.5" />
+                        <circle cx="60" cy="62" r="6" fill="#F3D060" />
+                        <g stroke="#D4AF37" stroke-width="2" stroke-linecap="round">
+                          <line x1="60" y1="32" x2="60" y2="92" />
+                          <line x1="30" y1="62" x2="90" y2="62" />
+                          <line x1="39" y1="41" x2="81" y2="83" />
+                          <line x1="81" y1="41" x2="39" y2="83" />
+                        </g>
+                        <path d="M24 50 Q60 36 96 50" stroke="#F59E0B" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                        <line x1="16" y1="62" x2="104" y2="62" stroke="#FFF3B8" stroke-width="2.8" stroke-linecap="round" />
+                        <polygon points="107,62 99,57 99,67" fill="#FFF3B8" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="font-display font-bold text-xl text-white tracking-wide">REDDY</h3>
+                    <p class="font-mono text-xs text-gold">@dharmam_with_reddy</p>
+                    <p class="font-telugu text-[11px] text-gold-light/90 mt-0.5">ధర్మాన్ని ఆచరించండి</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[11px] font-semibold">
+                  ● ACTIVE
+                </span>
+              </div>
+
+              <div class="space-y-4 font-mono text-xs sm:text-sm mb-7">
+                <div class="flex items-center justify-between py-2 border-b border-zinc-800/60">
+                  <span class="text-zinc-500 uppercase">Domain Hub</span>
+                  <span class="text-white font-semibold">dharmamwithreddy.tech</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-zinc-800/60">
+                  <span class="text-zinc-500 uppercase">Roots &amp; Base</span>
+                  <span class="text-zinc-200">Andhra / Telangana, India</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-zinc-800/60">
+                  <span class="text-zinc-500 uppercase">Primary Craft</span>
+                  <span class="text-gold font-semibold">Dharmam • Law • Tech</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-zinc-800/60">
+                  <span class="text-zinc-500 uppercase">Core Standard</span>
+                  <span class="text-zinc-200">Discipline Over Dopamine</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-obsidian/90 border border-gold/25 mb-6">
+                <p class="text-[11px] font-mono text-gold uppercase tracking-widest mb-1.5">SIGNATURE CODE</p>
+                <p class="text-sm text-zinc-200 italic leading-relaxed">
+                  "Motivation fades in 24 hours. Dharmam—your duty to truth, justice, and your own potential—stays for life."
+                </p>
+              </div>
+
+              <a href="https://instagram.com/dharmam_with_reddy" target="_blank" rel="noopener noreferrer"
+                 class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-amber text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-gold-sm">
+                <span>Follow @dharmam_with_reddy</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Deep Personal Story & Origin Narrative -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="glass-panel rounded-3xl p-7 sm:p-10 border border-zinc-800/90 space-y-6">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono font-bold tracking-[0.22em] text-gold uppercase">01 // THE ORIGIN STORY</span>
+              <div class="h-[1px] flex-1 bg-zinc-800"></div>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white leading-snug">
+              From Chasing Temporary Hype to Building <span class="text-gold">Unbreakable Systems.</span>
+            </h3>
+
+            <div class="space-y-4 text-zinc-300 text-base leading-relaxed">
+              <p>
+                Naa journey simple ga start ayindi—oka normal tech enthusiast ga, kani lopala oka constant question tho: 
+                <span class="text-white font-semibold">"Manam roju consume chese content, mana skill set, mana habits—ivi manalni real growth vaipu teesukelthunnaya, leka kevalam distraction lo unchuthunnaya?"</span>
+              </p>
+              <p>
+                Early days lo, nenu kuda chala mandi laga external motivation videos chusi 2 days excited ga undi, 3rd day malli old comfort zone ki vellipoyevadini. Appude oka bitter truth ardhamayindi: <strong class="text-gold">Feelings ni nammukunte future build avvadu; systems ni nammukunte ne empire build avthundi.</strong>
+              </p>
+              <p>
+                Aa realization nunchi puttindhe <span class="text-white font-semibold">Dharmam With Reddy (@dharmam_with_reddy)</span>. Ikkada "Dharmam" ante kevalam spiritual word matrame kadu—it means <span class="text-gold font-medium">Duty, Justice (Nyayam), Self-Respect, Relentless Execution, and Purposeful Technology</span>. Modern world lo code, AI, and legal awareness ni master chesthu, mana roots lo unna Sri Ram warrior discipline ni follow avvadame naa mission.
+              </p>
+            </div>
+
+            <div class="pt-4 flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300">#SelfMastery</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300">#DharmoRakshatiRakshitah</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300">#TeluguTechMindset</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300">#NyayamAndLaw</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300">#ZeroExcuses</span>
+            </div>
+          </div>
+
+          <!-- Reddy's 4 Non-Negotiable Personal Rules Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-panel rounded-2xl p-5 border border-zinc-800/80 hover:border-gold/40 transition-colors">
+              <span class="font-mono text-xs text-gold font-bold">RULE // 01</span>
+              <h4 class="font-display font-bold text-lg text-white mt-1 mb-1.5">Action Over Excuses</h4>
+              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Situation ela unna sare, victim mindset ki space ledu. Ownership teesukoni execute cheyadame mana identity.
+              </p>
+            </div>
+            <div class="glass-panel rounded-2xl p-5 border border-zinc-800/80 hover:border-gold/40 transition-colors">
+              <span class="font-mono text-xs text-gold font-bold">RULE // 02</span>
+              <h4 class="font-display font-bold text-lg text-white mt-1 mb-1.5">Tech With Purpose</h4>
+              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Technology ki slave ga kakunda, code, AI, and digital platforms ni mana vision scale chese weapons ga vaadali.
+              </p>
+            </div>
+            <div class="glass-panel rounded-2xl p-5 border border-zinc-800/80 hover:border-gold/40 transition-colors">
+              <span class="font-mono text-xs text-gold font-bold">RULE // 03</span>
+              <h4 class="font-display font-bold text-lg text-white mt-1 mb-1.5">Unfiltered Truth &amp; Nyayam</h4>
+              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Sugar-coated lies kanna harsh truth chala better. Law &amp; life lo eppudu nyayam vaipu nilabadadame mana standard.
+              </p>
+            </div>
+            <div class="glass-panel rounded-2xl p-5 border border-zinc-800/80 hover:border-gold/40 transition-colors">
+              <span class="font-mono text-xs text-gold font-bold">RULE // 04</span>
+              <h4 class="font-display font-bold text-lg text-white mt-1 mb-1.5">Silent Consistency</h4>
+              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Announcements thakkuva, execution ekkuva. Roju 1% improve avthu silent ga mana standard ni penchali.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Evolution Timeline -->
+      <div class="glass-panel rounded-3xl p-7 sm:p-10 border border-gold/25">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-mono font-bold tracking-[0.22em] text-gold uppercase">02 // EVOLUTION MILESTONES</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+              The Journey of <span class="text-gold-gradient">dharmamwithreddy.tech</span>
+            </h3>
+          </div>
+          <span class="text-xs font-mono text-zinc-400">Click any phase to inspect</span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+          <button onclick="selectTimeline(0)" id="timeline-tab-0"
+                  class="timeline-tab text-left p-4 rounded-2xl border transition-all bg-gold/15 border-gold text-white">
+            <div class="font-mono text-xs text-gold font-bold mb-1">PHASE 01</div>
+            <div class="font-display font-bold text-sm sm:text-base">The Awakening</div>
+          </button>
+          <button onclick="selectTimeline(1)" id="timeline-tab-1"
+                  class="timeline-tab text-left p-4 rounded-2xl border transition-all bg-obsidian/70 border-zinc-800 text-zinc-400 hover:border-gold/40">
+            <div class="font-mono text-xs text-zinc-500 font-bold mb-1">PHASE 02</div>
+            <div class="font-display font-bold text-sm sm:text-base">Forging Tech &amp; Grit</div>
+          </button>
+          <button onclick="selectTimeline(2)" id="timeline-tab-2"
+                  class="timeline-tab text-left p-4 rounded-2xl border transition-all bg-obsidian/70 border-zinc-800 text-zinc-400 hover:border-gold/40">
+            <div class="font-mono text-xs text-zinc-500 font-bold mb-1">PHASE 03</div>
+            <div class="font-display font-bold text-sm sm:text-base">@dharmam_with_reddy</div>
+          </button>
+          <button onclick="selectTimeline(3)" id="timeline-tab-3"
+                  class="timeline-tab text-left p-4 rounded-2xl border transition-all bg-obsidian/70 border-zinc-800 text-zinc-400 hover:border-gold/40">
+            <div class="font-mono text-xs text-zinc-500 font-bold mb-1">PHASE 04</div>
+            <div class="font-display font-bold text-sm sm:text-base">The .TECH Ecosystem</div>
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 rounded-2xl bg-obsidian/90 border border-zinc-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <div id="timeline-badge" class="font-mono text-xs text-gold uppercase tracking-widest">
+              PHASE 01 // BREAKING THE COMFORT LOOP
+            </div>
+            <h4 id="timeline-heading" class="font-display font-bold text-xl sm:text-2xl text-white">
+              Realizing That Comfort Is The Silent Killer of Potential
+            </h4>
+            <p id="timeline-desc" class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Every great shift begins when you get tired of your own excuses. I cut out cheap dopamine, eliminated toxic distractions, and started rebuilding my daily routine from zero—anchored in early mornings, deep study, and radical self-accountability.
+            </p>
+          </div>
+          <div class="shrink-0 px-5 py-4 rounded-2xl bg-gold/10 border border-gold/25 text-center min-w-[160px]">
+            <div id="timeline-metric" class="font-syne font-extrabold text-xl text-gold">DAY 01</div>
+            <div id="timeline-metric-sub" class="font-mono text-[11px] text-zinc-400 uppercase mt-1">Foundation Reset</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PHILOSOPHY / MANIFESTO BAR ==================== -->
+  <section id="philosophy" class="relative py-20 border-y border-zinc-900 bg-charcoal/60 bg-noise">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-display font-bold tracking-[0.25em] text-gold uppercase mb-3">The Dharmam Code</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+            Ancient Duty Meets <span class="text-gold-gradient">Modern Leverage.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-7 space-y-4 text-zinc-300 text-base sm:text-lg leading-relaxed">
+          <p>
+            <strong class="text-white">Dharmam</strong> is not passive philosophy—it is your non-negotiable duty to uphold truth, justice, and become the strongest version of yourself.
+          </p>
+          <p>
+            At <span class="text-gold font-medium">dharmamwithreddy.tech</span>, we fuse timeless principles of Sri Ram's warrior discipline and Nyaya with cutting-edge technology, systems thinking, and digital execution.
+          </p>
+        </div>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-14">
+        <div class="glass-panel rounded-2xl p-5 text-center">
+          <div class="font-display font-bold text-2xl sm:text-3xl text-gold">05:00 AM</div>
+          <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Daily Standard</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 text-center">
+          <div class="font-display font-bold text-2xl sm:text-3xl text-white">100%</div>
+          <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Accountability</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 text-center">
+          <div class="font-display font-bold text-2xl sm:text-3xl text-gold">ZERO</div>
+          <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Excuses Tolerated</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 text-center">
+          <div class="font-display font-bold text-2xl sm:text-3xl text-white">TECH + LAW</div>
+          <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Asymmetric Edge</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE 4 PILLARS OF DHARMAM (3D TILT CARDS) ==================== -->
+  <section id="pillars" class="relative py-24 sm:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-display font-bold tracking-[0.25em] text-gold uppercase">Foundation</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-3 mb-4">
+          The 4 Pillars of <span class="text-gold-gradient">Dharmam</span>
+        </h2>
+        <p class="text-zinc-400 text-base sm:text-lg">
+          Hover or tap each pillar to inspect the core operating principles behind @dharmam_with_reddy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Pillar 01 -->
+        <div class="tilt-card glass-panel glass-panel-hover rounded-3xl p-8 sm:p-10 relative overflow-hidden group">
+          <div class="absolute -right-8 -top-8 w-36 h-36 bg-gold/10 rounded-full blur-2xl group-hover:bg-gold/20 transition-all"></div>
+          <div class="tilt-content">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-display font-bold text-sm tracking-[0.2em] text-gold px-3.5 py-1.5 rounded-lg bg-gold/10 border border-gold/20">
+                PILLAR 01
+              </span>
+              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-4 4m4-4l4 4M5 12h14" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
+              Relentless Discipline
+            </h3>
+            <p class="text-zinc-300 text-base leading-relaxed mb-6">
+              "Motivation fades. Systems and non-negotiable standards stay." You don't negotiate with your alarm clock or your commitments.
+            </p>
+            <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400 font-medium">
+              <span>RULE: Action over emotion</span>
+              <span class="text-gold">SYSTEMS &gt; MOOD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 02 -->
+        <div class="tilt-card glass-panel glass-panel-hover rounded-3xl p-8 sm:p-10 relative overflow-hidden group">
+          <div class="absolute -right-8 -top-8 w-36 h-36 bg-amber-500/10 rounded-full blur-2xl group-hover:bg-amber-500/20 transition-all"></div>
+          <div class="tilt-content">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-display font-bold text-sm tracking-[0.2em] text-gold px-3.5 py-1.5 rounded-lg bg-gold/10 border border-gold/20">
+                PILLAR 02
+              </span>
+              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
+              Unshakeable Character &amp; Nyaya
+            </h3>
+            <p class="text-zinc-300 text-base leading-relaxed mb-6">
+              "Who you are when nobody is watching defines your true value." Integrity, legal awareness, and self-respect form the armor no storm can break.
+            </p>
+            <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400 font-medium">
+              <span>RULE: Word is law</span>
+              <span class="text-gold">HONOR &amp; JUSTICE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 03 -->
+        <div class="tilt-card glass-panel glass-panel-hover rounded-3xl p-8 sm:p-10 relative overflow-hidden group">
+          <div class="absolute -right-8 -top-8 w-36 h-36 bg-gold/10 rounded-full blur-2xl group-hover:bg-gold/20 transition-all"></div>
+          <div class="tilt-content">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-display font-bold text-sm tracking-[0.2em] text-gold px-3.5 py-1.5 rounded-lg bg-gold/10 border border-gold/20">
+                PILLAR 03
+              </span>
+              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
+              Digital &amp; Tech Leverage
+            </h3>
+            <p class="text-zinc-300 text-base leading-relaxed mb-6">
+              "Combining timeless principles with modern technology to scale impact." Master code, AI, digital media, and systems so your work compounds 24/7.
+            </p>
+            <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400 font-medium">
+              <span>RULE: Build scalable assets</span>
+              <span class="text-gold">CODE &amp; MEDIA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 04 -->
+        <div class="tilt-card glass-panel glass-panel-hover rounded-3xl p-8 sm:p-10 relative overflow-hidden group">
+          <div class="absolute -right-8 -top-8 w-36 h-36 bg-red-600/10 rounded-full blur-2xl group-hover:bg-red-600/20 transition-all"></div>
+          <div class="tilt-content">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-display font-bold text-sm tracking-[0.2em] text-gold px-3.5 py-1.5 rounded-lg bg-gold/10 border border-gold/20">
+                PILLAR 04
+              </span>
+              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
+              Zero-Excuse Execution
+            </h3>
+            <p class="text-zinc-300 text-base leading-relaxed mb-6">
+              "Clarity comes from action, not overthinking." Eliminate distractions, burn the backup plans, and execute with ruthless speed and precision.
+            </p>
+            <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400 font-medium">
+              <span>RULE: Speed + Precision</span>
+              <span class="text-gold">EXECUTE NOW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE DAILY DHARMAM PROTOCOL SIMULATOR ==================== -->
+  <section id="simulator" class="relative py-24 bg-charcoal/80 border-y border-zinc-900 bg-noise">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <span class="text-xs font-display font-bold tracking-[0.25em] text-gold uppercase">Interactive Tactical Engine</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-3 mb-4">
+          Daily <span class="text-gold-gradient">Dharmam Protocol</span> Generator
+        </h2>
+        <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
+          Select your current mental bottleneck below to unlock an immediate, battle-tested 3-step execution protocol.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8" id="struggle-buttons">
+        <button onclick="selectProtocol('focus')" data-key="focus"
+                class="protocol-tab active-tab px-4 py-3.5 rounded-2xl font-display font-bold text-xs sm:text-sm tracking-wide border transition-all bg-gold text-obsidian border-gold shadow-gold-sm">
+          Lack of Focus
+        </button>
+        <button onclick="selectProtocol('procrastination')" data-key="procrastination"
+                class="protocol-tab px-4 py-3.5 rounded-2xl font-display font-bold text-xs sm:text-sm tracking-wide border transition-all glass-panel text-zinc-300 border-zinc-800 hover:border-gold/50">
+          Procrastination
+        </button>
+        <button onclick="selectProtocol('routine')" data-key="routine"
+                class="protocol-tab px-4 py-3.5 rounded-2xl font-display font-bold text-xs sm:text-sm tracking-wide border transition-all glass-panel text-zinc-300 border-zinc-800 hover:border-gold/50">
+          Weak Routine
+        </button>
+        <button onclick="selectProtocol('doubt')" data-key="doubt"
+                class="protocol-tab px-4 py-3.5 rounded-2xl font-display font-bold text-xs sm:text-sm tracking-wide border transition-all glass-panel text-zinc-300 border-zinc-800 hover:border-gold/50">
+          Self-Doubt
+        </button>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-gold/30 shadow-2xl relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-zinc-800">
+          <div>
+            <span id="protocol-code" class="text-xs font-display font-bold tracking-[0.2em] text-gold uppercase">
+              PROTOCOL // 01 — MONK MODE LOCK-IN
+            </span>
+            <h3 id="protocol-title" class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+              Eliminate Noise. Command Your Attention.
+            </h3>
+          </div>
+          <button onclick="copyProtocol()" id="copy-btn"
+                  class="self-start sm:self-center inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-gold hover:text-obsidian text-gold border border-gold/40 font-display font-bold text-xs uppercase tracking-wider transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-btn-text">Copy Protocol</span>
+          </button>
+        </div>
+
+        <div id="protocol-steps" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+        <div class="mt-8 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm text-zinc-400">
+            <span class="text-gold font-bold uppercase tracking-wider mr-2">Dharmam Directive:</span>
+            <span id="protocol-directive" class="text-zinc-200 italic">"Where your attention goes, your life energy flows. Guard it like gold."</span>
+          </p>
+          <span class="text-[11px] font-display text-zinc-500 uppercase tracking-widest">@dharmam_with_reddy</span>
+        </div>
+      </div>
+
+      <!-- DAILY DISCIPLINE ACCOUNTABILITY CHECKLIST -->
+      <div class="mt-10 glass-panel rounded-3xl p-6 sm:p-8 border border-gold/25">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-xs text-gold uppercase tracking-widest">DAILY ACCOUNTABILITY TRACKER</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">
+              Today's <span class="text-gold-gradient">Non-Negotiable Checklist</span>
+            </h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="discipline-score" class="font-mono text-sm font-bold text-gold px-3.5 py-1.5 rounded-xl bg-gold/10 border border-gold/30">
+              0 / 5 COMPLETED
+            </span>
+            <button onclick="resetDisciplineChecklist()" class="font-mono text-xs text-zinc-400 hover:text-gold underline">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="discipline-checklist">
+          <button onclick="toggleDisciplineTask(0)" class="disc-task text-left p-4 rounded-2xl border border-zinc-800 bg-obsidian/80 hover:border-gold/40 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] text-gold font-bold">01 // WAKE</span>
+              <span class="disc-check w-5 h-5 rounded-md border border-zinc-700 flex items-center justify-center text-xs text-obsidian"></span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">05:00 AM Rise</div>
+            <p class="text-[11px] text-zinc-400 mt-1">Zero snooze. Hydrate first.</p>
+          </button>
+
+          <button onclick="toggleDisciplineTask(1)" class="disc-task text-left p-4 rounded-2xl border border-zinc-800 bg-obsidian/80 hover:border-gold/40 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] text-gold font-bold">02 // IRON</span>
+              <span class="disc-check w-5 h-5 rounded-md border border-zinc-700 flex items-center justify-center text-xs text-obsidian"></span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">45m Physical Train</div>
+            <p class="text-[11px] text-zinc-400 mt-1">Strength, run, or mobility.</p>
+          </button>
+
+          <button onclick="toggleDisciplineTask(2)" class="disc-task text-left p-4 rounded-2xl border border-zinc-800 bg-obsidian/80 hover:border-gold/40 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] text-gold font-bold">03 // SKILL</span>
+              <span class="disc-check w-5 h-5 rounded-md border border-zinc-700 flex items-center justify-center text-xs text-obsidian"></span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">2 Hr Deep Tech Work</div>
+            <p class="text-[11px] text-zinc-400 mt-1">No phone, pure building.</p>
+          </button>
+
+          <button onclick="toggleDisciplineTask(3)" class="disc-task text-left p-4 rounded-2xl border border-zinc-800 bg-obsidian/80 hover:border-gold/40 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] text-gold font-bold">04 // DHARMAM</span>
+              <span class="disc-check w-5 h-5 rounded-md border border-zinc-700 flex items-center justify-center text-xs text-obsidian"></span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">Word Is Law</div>
+            <p class="text-[11px] text-zinc-400 mt-1">Zero excuses, full integrity.</p>
+          </button>
+
+          <button onclick="toggleDisciplineTask(4)" class="disc-task text-left p-4 rounded-2xl border border-zinc-800 bg-obsidian/80 hover:border-gold/40 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] text-gold font-bold">05 // AUDIT</span>
+              <span class="disc-check w-5 h-5 rounded-md border border-zinc-700 flex items-center justify-center text-xs text-obsidian"></span>
+            </div>
+            <div class="font-display font-bold text-sm text-white">Nightly Review</div>
+            <p class="text-[11px] text-zinc-400 mt-1">Plan tomorrow before sleep.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER & INNER CIRCLE CONNECT ==================== -->
+  <footer id="connect" class="relative pt-20 pb-12 border-t border-zinc-900 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-gold/25 mb-16 relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-72 h-72 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-display font-bold tracking-[0.25em] text-gold uppercase">Inner Circle Dispatch</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-3">
+              Join the <span class="text-gold-gradient">Dharmam Blueprint</span>
+            </h2>
+            <p class="text-zinc-300 text-sm sm:text-base max-w-xl">
+              Weekly unfiltered notes on discipline, legal clarity, tech systems, and execution frameworks straight from <strong class="text-white">@dharmam_with_reddy</strong>. Zero spam. Pure signal.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5">
+            <form id="newsletter-form" onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-3">
+              <input type="email" id="subscriber-email" required placeholder="Enter your best email..."
+                     class="flex-1 px-4 py-3.5 rounded-xl bg-obsidian/90 border border-zinc-700 focus:border-gold focus:outline-none text-white text-sm placeholder-zinc-500" />
+              <button type="submit"
+                      class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-amber text-obsidian font-display font-bold text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-gold-sm whitespace-nowrap">
+                Join Now
+              </button>
+            </form>
+            <p id="subscribe-feedback" class="text-xs text-gold mt-2.5 hidden font-medium">
+              ✓ Welcome to the Inner Circle. Check your inbox for the Dharmam Starter Code.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Brand & Social Row -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-zinc-800/80">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-obsidian border border-gold/40 p-1 flex items-center justify-center">
+            <svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+              <line x1="60" y1="8" x2="60" y2="23" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="46" y1="12" x2="74" y2="12" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="60" cy="62" r="30" stroke="#D4AF37" stroke-width="5" />
+              <circle cx="60" cy="62" r="6" fill="#F3D060" />
+              <line x1="60" y1="32" x2="60" y2="92" stroke="#D4AF37" stroke-width="2.2" />
+              <line x1="30" y1="62" x2="90" y2="62" stroke="#D4AF37" stroke-width="2.2" />
+              <line x1="16" y1="62" x2="104" y2="62" stroke="#FFF3B8" stroke-width="3" stroke-linecap="round" />
+              <polygon points="107,62 99,57 99,67" fill="#FFF3B8" />
+            </svg>
+          </div>
+          <span class="font-display font-bold text-lg tracking-wider text-white">
+            DHARMAMWITHREDDY<span class="text-gold">.TECH</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-6 text-sm text-zinc-400">
+          <a href="https://instagram.com/dharmam_with_reddy" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
+            Instagram (@dharmam_with_reddy)
+          </a>
+          <a href="#about-reddy" class="hover:text-gold transition-colors">Naa Gurinchi</a>
+          <a href="#pillars" class="hover:text-gold transition-colors">Pillars</a>
+          <a href="#simulator" class="hover:text-gold transition-colors">Protocol</a>
+        </div>
+
+        <p class="text-xs text-zinc-500">
+          © 2026 Dharmam With Reddy. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== REEL INSIGHT PREVIEW MODAL ==================== -->
+  <div id="reel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel border border-gold/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeReelModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 hover:bg-gold hover:text-obsidian text-zinc-300 flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span id="modal-tag" class="text-xs font-display font-bold tracking-[0.2em] text-gold uppercase">REEL FRAMEWORK</span>
+      <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-white mt-2 mb-4">Title</h3>
+      
+      <div class="space-y-4 text-zinc-300 text-sm sm:text-base leading-relaxed">
+        <div class="p-4 rounded-2xl bg-obsidian/80 border border-zinc-800">
+          <p class="text-xs font-display font-bold text-gold uppercase tracking-wider mb-1">Core Principle</p>
+          <p id="modal-principle" class="text-white"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-obsidian/80 border border-zinc-800">
+          <p class="text-xs font-display font-bold text-gold uppercase tracking-wider mb-1">Actionable Execution</p>
+          <p id="modal-action"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between gap-4">
+        <a href="https://instagram.com/dharmam_with_reddy" target="_blank" rel="noopener noreferrer"
+           class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold via-amber-400 to-gold-amber text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-center hover:brightness-110 transition-all">
+          Watch Reel on @dharmam_with_reddy
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: 3D SCENE + UI LOGIC ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. CLEAN, UNCLUTTERED THREE.JS 3D DHARMAM CREST + SUBTLE BACKDROP ELEMENTS
+    // ---------------------------------------------------------
+    let scene, camera, renderer;
+    let dharmaGroup, crestLogoGroup, outerChakraRing, innerGyroRing, particleSystem;
+    let sriRam3DGroup, sriRamHaloRing, tirumalaBoard3DGroup, law3DGroup, scalesBeamGroup, gavelGroup;
+    let goldMaterial, darkMaterial, accentMaterial;
+    let currentMode = 'dharma';
+
+    let mouseX = 0, mouseY = 0;
+    let targetRotationX = 0, targetRotationY = 0;
+    let isDragging = false;
+    let previousPointer = { x: 0, y: 0 };
+
+    function initThreeScene() {
+      const container = document.getElementById('hero-canvas-container');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x060608, 0.055);
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      camera.position.set(0, 0.1, 11.2);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+      container.appendChild(renderer.domElement);
+
+      // Clean Studio Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+      scene.add(ambientLight);
+
+      const mainGoldLight = new THREE.DirectionalLight(0xffdf73, 2.2);
+      mainGoldLight.position.set(5, 6, 7);
+      scene.add(mainGoldLight);
+
+      const rimAmberLight = new THREE.PointLight(0xf59e0b, 2.4, 28);
+      rimAmberLight.position.set(-6, -4, 4);
+      scene.add(rimAmberLight);
+
+      // PBR Materials
+      goldMaterial = new THREE.MeshStandardMaterial({
+        color: 0xd4af37,
+        metalness: 0.88,
+        roughness: 0.2,
+        emissive: 0x3a2804,
+        emissiveIntensity: 0.35
+      });
+
+      darkMaterial = new THREE.MeshStandardMaterial({
+        color: 0x101015,
+        metalness: 0.78,
+        roughness: 0.3
+      });
+
+      accentMaterial = new THREE.MeshStandardMaterial({
+        color: 0xf3d060,
+        metalness: 0.92,
+        roughness: 0.14,
+        emissive: 0x6b4e09,
+        emissiveIntensity: 0.45
+      });
+
+      const whiteTilakMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.15,
+        roughness: 0.2,
+        emissive: 0xfff8dc,
+        emissiveIntensity: 0.35
+      });
+
+      const crimsonMat = new THREE.MeshStandardMaterial({
+        color: 0xdc2626,
+        metalness: 0.3,
+        roughness: 0.25,
+        emissive: 0x7f1d1d,
+        emissiveIntensity: 0.65
+      });
+
+      const saffronGlowMat = new THREE.MeshStandardMaterial({
+        color: 0xff6b00,
+        metalness: 0.5,
+        roughness: 0.25,
+        emissive: 0xd97706,
+        emissiveIntensity: 0.5
+      });
+
+      // Subtle Backdrop Material so background elements never compete with foreground text
+      const subtleBackdropGold = new THREE.MeshStandardMaterial({
+        color: 0xd4af37,
+        metalness: 0.85,
+        roughness: 0.28,
+        transparent: true,
+        opacity: 0.36
+      });
+
+      // ==================== A. SUBTLE 3D TIRUMALA ARCH ("ధర్మాన్ని ఆచరించండి") ====================
+      tirumalaBoard3DGroup = new THREE.Group();
+      tirumalaBoard3DGroup.position.set(0, 3.35, -4.5);
+      tirumalaBoard3DGroup.scale.set(0.75, 0.75, 0.75);
+
+      const boardCanvas = document.createElement('canvas');
+      boardCanvas.width = 1024;
+      boardCanvas.height = 220;
+      const bCtx = boardCanvas.getContext('2d');
+      bCtx.fillStyle = 'rgba(15, 10, 4, 0.85)';
+      bCtx.fillRect(0, 0, 1024, 220);
+      bCtx.strokeStyle = 'rgba(243, 208, 96, 0.6)';
+      bCtx.lineWidth = 6;
+      bCtx.strokeRect(12, 12, 1000, 196);
+      bCtx.textAlign = 'center';
+      bCtx.textBaseline = 'middle';
+      bCtx.fillStyle = '#F3D060';
+      bCtx.font = 'bold 74px "Noto Sans Telugu", sans-serif';
+      bCtx.fillText('ధర్మాన్ని ఆచరించండి', 512, 112);
+
+      const boardTex = new THREE.CanvasTexture(boardCanvas);
+      const plaqueMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(5.6, 1.15, 0.1),
+        new THREE.MeshBasicMaterial({ map: boardTex, transparent: true, opacity: 0.55 })
+      );
+      tirumalaBoard3DGroup.add(plaqueMesh);
+      scene.add(tirumalaBoard3DGroup);
+
+      // ==================== B. SUBTLE 3D SRI RAM SILHOUETTE & KODANDA IN DEEP BACKGROUND ====================
+      sriRam3DGroup = new THREE.Group();
+      sriRam3DGroup.position.set(0, -0.2, -5.2);
+      sriRam3DGroup.scale.set(1.05, 1.05, 1.05);
+
+      sriRamHaloRing = new THREE.Group();
+      sriRamHaloRing.position.set(0, 0.65, -0.4);
+      const haloMain = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.03, 12, 72), subtleBackdropGold);
+      sriRamHaloRing.add(haloMain);
+      sriRam3DGroup.add(sriRamHaloRing);
+
+      // Minimalist Kodanda Bow & Arrow Silhouette
+      const sriRamBowCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-1.45, -1.65, -0.2),
+        new THREE.Vector3(-2.05, -0.45, -0.2),
+        new THREE.Vector3(-1.92, 0.35, -0.2),
+        new THREE.Vector3(-2.05, 1.15, -0.2),
+        new THREE.Vector3(-1.45, 2.35, -0.2)
+      ]);
+      const sriRamBowMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(sriRamBowCurve, 40, 0.04, 10, false),
+        subtleBackdropGold
+      );
+      sriRam3DGroup.add(sriRamBowMesh);
+
+      const baanamGroup = new THREE.Group();
+      const baanamShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 3.6, 8), subtleBackdropGold);
+      const baanamTip = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.24, 4), subtleBackdropGold);
+      baanamTip.position.y = 1.9;
+      baanamGroup.add(baanamShaft, baanamTip);
+      baanamGroup.position.set(0.35, 0.45, -0.15);
+      baanamGroup.rotation.z = -Math.PI / 4.2;
+      sriRam3DGroup.add(baanamGroup);
+
+      scene.add(sriRam3DGroup);
+
+      // ==================== C. MINIMALIST 3D LAW & JUSTICE (NYAYA) FLANKS ====================
+      law3DGroup = new THREE.Group();
+      law3DGroup.position.set(0, 0, -4.2);
+
+      // Left Flank: Scales of Justice
+      const scalesGroup = new THREE.Group();
+      scalesGroup.position.set(-4.35, 0.15, 0);
+      scalesGroup.scale.set(0.76, 0.76, 0.76);
+
+      const scalePillar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.07, 2.3, 12), subtleBackdropGold);
+      scalePillar.position.y = -0.1;
+      scalesGroup.add(scalePillar);
+
+      scalesBeamGroup = new THREE.Group();
+      scalesBeamGroup.position.set(0, 0.95, 0);
+      const beamBar = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.0, 10), subtleBackdropGold);
+      beamBar.rotation.z = Math.PI / 2;
+      scalesBeamGroup.add(beamBar);
+
+      [-0.92, 0.92].forEach(sideX => {
+        const panHolder = new THREE.Group();
+        panHolder.position.set(sideX, 0, 0);
+        panHolder.name = 'panHolder';
+        const panDish = new THREE.Mesh(
+          new THREE.SphereGeometry(0.32, 16, 10, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45),
+          subtleBackdropGold
+        );
+        panDish.position.y = -0.58;
+        panHolder.add(panDish);
+        scalesBeamGroup.add(panHolder);
+      });
+      scalesGroup.add(scalesBeamGroup);
+      law3DGroup.add(scalesGroup);
+
+      // Right Flank: Judge's Gavel
+      gavelGroup = new THREE.Group();
+      gavelGroup.position.set(4.35, 0.25, 0);
+      gavelGroup.scale.set(0.76, 0.76, 0.76);
+      const gavelHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.045, 1.55, 10), subtleBackdropGold);
+      gavelHandle.position.y = -0.35;
+      const gavelHead = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.68, 16), subtleBackdropGold);
+      gavelHead.rotation.z = Math.PI / 2;
+      gavelHead.position.y = 0.42;
+      gavelGroup.add(gavelHandle, gavelHead);
+      gavelGroup.rotation.z = 0.45;
+      law3DGroup.add(gavelGroup);
+
+      scene.add(law3DGroup);
+
+      // ==================== D. HERO CENTERPIECE: OFFICIAL 3D DHARMAM CREST (CHAKRA + SCALES + KODANDA + TECH CIRCUITS) ====================
+      dharmaGroup = new THREE.Group();
+      scene.add(dharmaGroup);
+
+      crestLogoGroup = new THREE.Group();
+      crestLogoGroup.scale.set(0.92, 0.92, 0.92);
+
+      // 1. Central 24-Spoke Dharma / Ashoka Chakra
+      outerChakraRing = new THREE.Group();
+      const mainCrestRing = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.11, 24, 96), goldMaterial);
+      outerChakraRing.add(mainCrestRing);
+
+      const saffronInnerRing = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.04, 16, 96), saffronGlowMat);
+      outerChakraRing.add(saffronInnerRing);
+
+      const chakraHub = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.18, 24), accentMaterial);
+      chakraHub.rotation.x = Math.PI / 2;
+      outerChakraRing.add(chakraHub);
+
+      const spokeCount = 24;
+      for (let i = 0; i < spokeCount; i++) {
+        const angle = (i / spokeCount) * Math.PI * 2;
+        const spoke = new THREE.Mesh(
+          new THREE.ConeGeometry(0.036, 1.12, 4),
+          i % 2 === 0 ? accentMaterial : goldMaterial
+        );
+        spoke.position.set(Math.cos(angle) * 0.68, Math.sin(angle) * 0.68, 0);
+        spoke.rotation.z = angle - Math.PI / 2;
+        outerChakraRing.add(spoke);
+      }
+      crestLogoGroup.add(outerChakraRing);
+
+      // 2. Tech Circuit Arcs Framing the Chakra (LAW • DHARMAM • TECH)
+      const leftCircuitArc = new THREE.Mesh(
+        new THREE.TorusGeometry(1.88, 0.045, 16, 64, Math.PI * 0.65),
+        goldMaterial
+      );
+      leftCircuitArc.rotation.z = Math.PI * 0.68;
+      crestLogoGroup.add(leftCircuitArc);
+
+      const rightCircuitArc = new THREE.Mesh(
+        new THREE.TorusGeometry(1.88, 0.045, 16, 64, Math.PI * 0.65),
+        goldMaterial
+      );
+      rightCircuitArc.rotation.z = -Math.PI * 0.33;
+      crestLogoGroup.add(rightCircuitArc);
+
+      // Circuit Nodes
+      [2.25, 2.75, 3.55, 4.0, -0.45, 0.05, 0.55].forEach(ang => {
+        const cNode = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), accentMaterial);
+        cNode.position.set(Math.cos(ang) * 1.88, Math.sin(ang) * 1.88, 0.04);
+        crestLogoGroup.add(cNode);
+      });
+
+      // 3. Crown Scales of Justice (Nyaya) Atop the Emblem
+      const crestScales = new THREE.Group();
+      crestScales.position.set(0, 2.08, 0.08);
+      const cScaleStem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.58, 12), accentMaterial);
+      const cScaleBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 1.05, 12), accentMaterial);
+      cScaleBeam.rotation.z = Math.PI / 2;
+      cScaleBeam.position.y = 0.22;
+      crestScales.add(cScaleStem, cScaleBeam);
+
+      [-0.48, 0.48].forEach(px => {
+        const pan = new THREE.Mesh(
+          new THREE.SphereGeometry(0.18, 16, 10, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45),
+          goldMaterial
+        );
+        pan.position.set(px, -0.02, 0);
+        crestScales.add(pan);
+      });
+      crestLogoGroup.add(crestScales);
+
+      // 4. Horizontal Kodanda Bow & Golden Arrow Across Center
+      const crestBowCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-1.72, -0.25, 0.14),
+        new THREE.Vector3(-0.88, 0.35, 0.16),
+        new THREE.Vector3(0, 0.22, 0.16),
+        new THREE.Vector3(0.88, 0.35, 0.16),
+        new THREE.Vector3(1.72, -0.25, 0.14)
+      ]);
+      const crestBowMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(crestBowCurve, 44, 0.055, 12, false),
+        saffronGlowMat
+      );
+      crestLogoGroup.add(crestBowMesh);
+
+      const crestArrowShaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.032, 0.032, 3.85, 12),
+        accentMaterial
+      );
+      crestArrowShaft.rotation.z = -Math.PI / 2;
+      crestArrowShaft.position.set(0.05, 0, 0.22);
+      crestLogoGroup.add(crestArrowShaft);
+
+      const crestArrowTip = new THREE.Mesh(
+        new THREE.ConeGeometry(0.14, 0.38, 4),
+        accentMaterial
+      );
+      crestArrowTip.rotation.z = -Math.PI / 2;
+      crestArrowTip.position.set(2.08, 0, 0.22);
+      crestLogoGroup.add(crestArrowTip);
+
+      // 5. Golden Scroll Banner Below Crest ("ధర్మాన్ని ఆచరించండి")
+      const bannerCanvas = document.createElement('canvas');
+      bannerCanvas.width = 768;
+      bannerCanvas.height = 160;
+      const bnCtx = bannerCanvas.getContext('2d');
+      const bnGrad = bnCtx.createLinearGradient(0, 0, 768, 0);
+      bnGrad.addColorStop(0, '#997A15');
+      bnGrad.addColorStop(0.5, '#F3D060');
+      bnGrad.addColorStop(1, '#997A15');
+      bnCtx.fillStyle = bnGrad;
+      bnCtx.fillRect(0, 0, 768, 160);
+      bnCtx.strokeStyle = '#09090B';
+      bnCtx.lineWidth = 8;
+      bnCtx.strokeRect(10, 10, 748, 140);
+      bnCtx.fillStyle = '#070709';
+      bnCtx.textAlign = 'center';
+      bnCtx.textBaseline = 'middle';
+      bnCtx.font = 'bold 64px "Noto Sans Telugu", sans-serif';
+      bnCtx.fillText('ధర్మాన్ని ఆచరించండి', 384, 82);
+
+      const bannerTex = new THREE.CanvasTexture(bannerCanvas);
+      const scrollBannerMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(3.4, 0.68, 0.14),
+        new THREE.MeshStandardMaterial({ map: bannerTex, metalness: 0.65, roughness: 0.22 })
+      );
+      scrollBannerMesh.position.set(0, -1.78, 0.26);
+      crestLogoGroup.add(scrollBannerMesh);
+
+      dharmaGroup.add(crestLogoGroup);
+
+      // Single Clean Orbital Ring
+      innerGyroRing = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.016, 16, 100), accentMaterial);
+      innerGyroRing.rotation.x = Math.PI / 3;
+      innerGyroRing.rotation.y = Math.PI / 6;
+      dharmaGroup.add(innerGyroRing);
+
+      // Minimalist Floating Gold Dust Particles
+      const particleCount = 160;
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        const r = 3.0 + Math.random() * 6.0;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      }
+
+      const particleGeometry = new THREE.BufferGeometry();
+      particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMaterial = new THREE.PointsMaterial({
+        color: 0xf3d060,
+        size: 0.036,
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending
+      });
+
+      particleSystem = new THREE.Points(particleGeometry, particleMaterial);
+      scene.add(particleSystem);
+
+      // Mouse & Touch Interactive Controls
+      container.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        previousPointer = { x: e.clientX, y: e.clientY };
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        const normX = (e.clientX / window.innerWidth) * 2 - 1;
+        const normY = -(e.clientY / window.innerHeight) * 2 + 1;
+        mouseX = normX;
+        mouseY = normY;
+
+        if (isDragging) {
+          const deltaX = e.clientX - previousPointer.x;
+          const deltaY = e.clientY - previousPointer.y;
+          targetRotationY += deltaX * 0.008;
+          targetRotationX += deltaY * 0.008;
+          previousPointer = { x: e.clientX, y: e.clientY };
+        }
+      });
+
+      window.addEventListener('resize', onWindowResize);
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('hero-canvas-container');
+      if (!container || !renderer || !camera) return;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    }
+
+    function setSceneMode(mode) {
+      currentMode = mode;
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.remove('bg-gold', 'text-obsidian', 'shadow-gold-sm');
+        btn.classList.add('text-zinc-400');
+      });
+      const activeBtn = document.getElementById('btn-mode-' + mode);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-zinc-400');
+        activeBtn.classList.add('bg-gold', 'text-obsidian', 'shadow-gold-sm');
+      }
+
+      if (!goldMaterial) return;
+      if (mode === 'dharma') {
+        goldMaterial.color.setHex(0xd4af37);
+        accentMaterial.color.setHex(0xf3d060);
+      } else if (mode === 'focus') {
+        goldMaterial.color.setHex(0xf59e0b);
+        accentMaterial.color.setHex(0xffffff);
+      } else if (mode === 'tech') {
+        goldMaterial.color.setHex(0x38bdf8);
+        accentMaterial.color.setHex(0xf3d060);
+      }
+    }
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsedTime = clock.getElapsedTime();
+
+      if (dharmaGroup) {
+        let speedMultiplier = currentMode === 'focus' ? 0.35 : (currentMode === 'tech' ? 1.55 : 0.85);
+
+        if (outerChakraRing) {
+          outerChakraRing.rotation.z = -elapsedTime * 0.25 * speedMultiplier;
+        }
+        if (crestLogoGroup) {
+          crestLogoGroup.rotation.y = Math.sin(elapsedTime * 0.65) * 0.24;
+          crestLogoGroup.position.y = Math.sin(elapsedTime * 1.4) * 0.08;
+        }
+        if (innerGyroRing) {
+          innerGyroRing.rotation.x = Math.PI / 3 + Math.sin(elapsedTime * 0.8) * 0.35;
+          innerGyroRing.rotation.y += 0.008 * speedMultiplier;
+        }
+
+        const desiredX = targetRotationX + mouseY * 0.28;
+        const desiredY = targetRotationY + mouseX * 0.42;
+        dharmaGroup.rotation.x += (desiredX - dharmaGroup.rotation.x) * 0.06;
+        dharmaGroup.rotation.y += (desiredY - dharmaGroup.rotation.y) * 0.06;
+
+        const scrollOffset = window.scrollY * 0.0018;
+        dharmaGroup.position.y = -scrollOffset;
+      }
+
+      if (sriRam3DGroup) {
+        sriRam3DGroup.position.y = -0.2 + Math.sin(elapsedTime * 1.05) * 0.08;
+        sriRam3DGroup.rotation.y = mouseX * 0.16 + targetRotationY * 0.25;
+      }
+      if (sriRamHaloRing) {
+        sriRamHaloRing.rotation.z = elapsedTime * 0.12;
+      }
+
+      if (tirumalaBoard3DGroup) {
+        tirumalaBoard3DGroup.position.y = 3.35 + Math.sin(elapsedTime * 1.1) * 0.05;
+      }
+
+      if (law3DGroup) {
+        law3DGroup.rotation.y = mouseX * 0.14 + targetRotationY * 0.2;
+      }
+      if (scalesBeamGroup) {
+        const beamTilt = Math.sin(elapsedTime * 1.4) * 0.12;
+        scalesBeamGroup.rotation.z = beamTilt;
+        scalesBeamGroup.children.forEach(child => {
+          if (child.name === 'panHolder') {
+            child.rotation.z = -beamTilt;
+          }
+        });
+      }
+      if (gavelGroup) {
+        gavelGroup.rotation.z = 0.45 + Math.sin(elapsedTime * 2.0) * 0.1;
+      }
+
+      if (particleSystem) {
+        particleSystem.rotation.y = elapsedTime * 0.035;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    // ---------------------------------------------------------
+    // 2. INTERACTIVE EVOLUTION TIMELINE (NAA GURINCHI)
+    // ---------------------------------------------------------
+    const timelinePhases = [
+      {
+        badge: 'PHASE 01 // BREAKING THE COMFORT LOOP',
+        heading: 'Realizing That Comfort Is The Silent Killer of Potential',
+        desc: 'Every great shift begins when you get tired of your own excuses. I cut out cheap dopamine, eliminated toxic distractions, and started rebuilding my daily routine from zero—anchored in early mornings, deep study, and radical self-accountability.',
+        metric: 'DAY 01',
+        metricSub: 'Foundation Reset'
+      },
+      {
+        badge: 'PHASE 02 // FORGING TECH & LEGAL CLARITY',
+        heading: 'Mastering Modern Technology, Nyaya & Systems Thinking',
+        desc: 'Instead of consuming passively, I immersed myself in building real digital systems, learning how code and AI create asymmetric leverage, and studying how truth and justice (Nyayam) empower the common individual.',
+        metric: '100% FOCUS',
+        metricSub: 'Skill & Grit'
+      },
+      {
+        badge: 'PHASE 03 // LAUNCHING @DHARMAM_WITH_REDDY',
+        heading: 'Sharing Unfiltered Truths With Thousands of Minds',
+        desc: 'Born from a desire to cut through fake motivation, @dharmam_with_reddy became a movement for discipline, self-respect, and warrior focus—speaking directly to driven youth in raw, authentic Telugu & English.',
+        metric: 'MOVEMENT',
+        metricSub: '@dharmam_with_reddy'
+      },
+      {
+        badge: 'PHASE 04 // THE DHARMAMWITHREDDY.TECH ECOSYSTEM',
+        heading: 'Building a Permanent Digital Headquarters & Community',
+        desc: 'dharmamwithreddy.tech is the home base for our frameworks, daily discipline protocols, tech builds, and inner circle—uniting ancient Dharmam with next-gen digital execution.',
+        metric: '2026+',
+        metricSub: 'Digital Empire'
+      }
+    ];
+
+    function selectTimeline(index) {
+      const data = timelinePhases[index];
+      if (!data) return;
+
+      document.querySelectorAll('.timeline-tab').forEach((tab, idx) => {
+        const phaseLabel = tab.querySelector('div:first-child');
+        if (idx === index) {
+          tab.className = 'timeline-tab text-left p-4 rounded-2xl border transition-all bg-gold/15 border-gold text-white';
+          if (phaseLabel) phaseLabel.className = 'font-mono text-xs text-gold font-bold mb-1';
+        } else {
+          tab.className = 'timeline-tab text-left p-4 rounded-2xl border transition-all bg-obsidian/70 border-zinc-800 text-zinc-400 hover:border-gold/40';
+          if (phaseLabel) phaseLabel.className = 'font-mono text-xs text-zinc-500 font-bold mb-1';
+        }
+      });
+
+      document.getElementById('timeline-badge').textContent = data.badge;
+      document.getElementById('timeline-heading').textContent = data.heading;
+      document.getElementById('timeline-desc').textContent = data.desc;
+      document.getElementById('timeline-metric').textContent = data.metric;
+      document.getElementById('timeline-metric-sub').textContent = data.metricSub;
+    }
+
+    // ---------------------------------------------------------
+    // 3. 3D PERSPECTIVE TILT EFFECT FOR CARDS
+    // ---------------------------------------------------------
+    function initTiltCards() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 4. DAILY DHARMAM PROTOCOL GENERATOR DATA & LOGIC
+    // ---------------------------------------------------------
+    const protocols = {
+      focus: {
+        code: 'PROTOCOL // 01 — MONK MODE LOCK-IN',
+        title: 'Eliminate Noise. Command Your Attention.',
+        directive: '"Where your attention goes, your life energy flows. Guard it like gold."',
+        steps: [
+          { num: '01', heading: '90-Minute Zero-Phone Block', detail: 'Put your phone in another room for the first 90 minutes of work. No notifications, no tabs, single target only.' },
+          { num: '02', heading: 'Define the One Domino', detail: 'Write down the single highest-leverage task before sleeping. Execute it before checking messages or social feeds.' },
+          { num: '03', heading: 'Environment Purge', detail: 'Clear your desk and digital workspace. Visual clutter creates mental friction—keep only what serves the mission.' }
+        ]
+      },
+      procrastination: {
+        code: 'PROTOCOL // 02 — KINETIC IGNITION',
+        title: 'Kill Overthinking With Immediate Action.',
+        directive: '"Action cures anxiety. You do not need to feel ready to begin."',
+        steps: [
+          { num: '01', heading: 'The 5-Minute Entry Rule', detail: 'Commit to working on the hardest task for just 5 minutes. Momentum automatically destroys resistance once you start.' },
+          { num: '02', heading: 'Burn Backup Plans', detail: 'Remove easy escape routes. Set a public or non-negotiable deadline with real personal accountability.' },
+          { num: '03', heading: 'Micro-Milestone Sprint', detail: 'Break the intimidating project into a 25-minute sprint. Focus exclusively on finishing that single block.' }
+        ]
+      },
+      routine: {
+        code: 'PROTOCOL // 03 — WARRIOR CADENCE',
+        title: 'Build an Unbreakable Daily Structure.',
+        directive: '"You do not rise to the level of your goals; you fall to the level of your daily standards."',
+        steps: [
+          { num: '01', heading: 'Fixed Wake-Up Anchor', detail: 'Wake up at the exact same hour daily (target 05:00 AM). Hydrate immediately and avoid screens for 45 minutes.' },
+          { num: '02', heading: 'Physical Iron Check', detail: 'Train your body every single day—strength, running, or mobility. A disciplined body commands a sharp mind.' },
+          { num: '03', heading: 'Nightly Audit & Reset', detail: 'Spend 5 minutes every night reviewing wins, cutting wasted time, and locking in tomorrow’s battle plan.' }
+        ]
+      },
+      doubt: {
+        code: 'PROTOCOL // 04 — EVIDENCE OVER FEAR',
+        title: 'Forge Undeniable Self-Belief Through Proof.',
+        directive: '"Confidence is not positive thinking—it is a stack of kept promises to yourself."',
+        steps: [
+          { num: '01', heading: 'Keep 3 Micro-Promises Daily', detail: 'Set three non-negotiable daily promises and execute them 100%. Self-trust is rebuilt through kept word.' },
+          { num: '02', heading: 'Audit Your Circle & Inputs', detail: 'Cut low-standard conversations and doom-scrolling. Surround your mind with builders, thinkers, and truth.' },
+          { num: '03', heading: 'Review Past Victories', detail: 'List 5 hard battles you have already survived. Remind yourself that strength is already in your DNA.' }
+        ]
+      }
+    };
+
+    let currentProtocolKey = 'focus';
+
+    function selectProtocol(key) {
+      currentProtocolKey = key;
+      const data = protocols[key];
+      if (!data) return;
+
+      document.querySelectorAll('.protocol-tab').forEach(btn => {
+        if (btn.dataset.key === key) {
+          btn.className = 'protocol-tab active-tab px-4 py-3.5 rounded-2xl font-display font-bold text-xs sm:text-sm tracking-wide border transition-all bg-gold text-obsidian border-gold shadow-gold-sm';
+        } else {
+          btn.className = 'protocol-tab px-4 py-3.5 rounded-2xl font-display font-bold text-xs sm:text-sm tracking-wide border transition-all glass-panel text-zinc-300 border-zinc-800 hover:border-gold/50';
+        }
+      });
+
+      document.getElementById('protocol-code').textContent = data.code;
+      document.getElementById('protocol-title').textContent = data.title;
+      document.getElementById('protocol-directive').textContent = data.directive;
+
+      const stepsContainer = document.getElementById('protocol-steps');
+      stepsContainer.innerHTML = data.steps.map(step => `
+        <div class="p-6 rounded-2xl bg-obsidian/80 border border-zinc-800/90 hover:border-gold/40 transition-colors">
+          <div class="font-display font-bold text-xs tracking-widest text-gold mb-2">STEP ${step.num}</div>
+          <h4 class="font-display font-bold text-lg text-white mb-2">${step.heading}</h4>
+          <p class="text-sm text-zinc-400 leading-relaxed">${step.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    function copyProtocol() {
+      const data = protocols[currentProtocolKey];
+      const textToCopy = `${data.code}\n${data.title}\n\n` +
+        data.steps.map(s => `Step ${s.num}: ${s.heading} - ${s.detail}`).join('\n') +
+        `\n\nDirective: ${data.directive}\n— @dharmam_with_reddy (dharmamwithreddy.tech)`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const btnText = document.getElementById('copy-btn-text');
+      btnText.textContent = 'Copied to Clipboard!';
+      setTimeout(() => {
+        btnText.textContent = 'Copy Protocol';
+      }, 2200);
+    }
+
+    // ---------------------------------------------------------
+    // 5. REEL PREVIEW MODAL & INNER CIRCLE FORM
+    // ---------------------------------------------------------
+    const reelData = [
+      {
+        tag: 'REEL #01 // DHARMAM & NYAYAM',
+        title: 'Dharmo Rakshati Rakshitah',
+        principle: 'Goodness without strength or awareness gets exploited. Sri Ram was compassionate, yet lifted the Kodanda when Adharma crossed the line.',
+        action: 'Know your legal rights, draw firm boundaries, and never compromise your self-respect for anyone.'
+      },
+      {
+        tag: 'REEL #02 // MORNING MASTERY',
+        title: 'The 5 AM Standard',
+        principle: 'Motivation fades in 24 hours. How you command the first hour of your morning dictates whether you lead the day or react to it.',
+        action: 'Wake up 60 minutes earlier tomorrow. Zero social media—dedicate that hour strictly to physical training and deep skill building.'
+      },
+      {
+        tag: 'REEL #03 // EXECUTION CODE',
+        title: 'Silent Work, Loud Results',
+        principle: 'Talking about your goals releases premature dopamine and invites low-energy doubt from people who never execute.',
+        action: 'Go dark on announcements for 30 days. Let your discipline, code, and tangible progress speak for you.'
+      },
+      {
+        tag: 'REEL #04 // FUTURE LEVERAGE',
+        title: 'Tech + Dharma Mindset',
+        principle: 'Ancient warrior discipline gives you unshakeable character; modern technology gives you infinite scale.',
+        action: 'Spend 60 minutes every evening mastering a high-leverage digital tool, coding skill, or content system.'
+      }
+    ];
+
+    function openReelModal(index) {
+      const item = reelData[index];
+      if (!item) return;
+      document.getElementById('modal-tag').textContent = item.tag;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-principle').textContent = item.principle;
+      document.getElementById('modal-action').textContent = item.action;
+
+      const modal = document.getElementById('reel-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReelModal() {
+      const modal = document.getElementById('reel-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('reel-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'reel-modal') closeReelModal();
+    });
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const input = document.getElementById('subscriber-email');
+      const feedback = document.getElementById('subscribe-feedback');
+      if (input.value.trim()) {
+        feedback.classList.remove('hidden');
+        input.value = '';
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 6. DAILY DISCIPLINE ACCOUNTABILITY CHECKLIST
+    // ---------------------------------------------------------
+    const disciplineState = [false, false, false, false, false];
+
+    function toggleDisciplineTask(idx) {
+      disciplineState[idx] = !disciplineState[idx];
+      const cards = document.querySelectorAll('.disc-task');
+      const card = cards[idx];
+      if (!card) return;
+      const box = card.querySelector('.disc-check');
+      if (disciplineState[idx]) {
+        card.className = 'disc-task text-left p-4 rounded-2xl border border-gold bg-gold/15 transition-all';
+        box.className = 'disc-check w-5 h-5 rounded-md bg-gold border border-gold flex items-center justify-center text-xs font-bold text-obsidian';
+        box.textContent = '✓';
+      } else {
+        card.className = 'disc-task text-left p-4 rounded-2xl border border-zinc-800 bg-obsidian/80 hover:border-gold/40 transition-all';
+        box.className = 'disc-check w-5 h-5 rounded-md border border-zinc-700 flex items-center justify-center text-xs text-obsidian';
+        box.textContent = '';
+      }
+      const doneCount = disciplineState.filter(Boolean).length;
+      document.getElementById('discipline-score').textContent = `${doneCount} / 5 COMPLETED`;
+    }
+
+    function resetDisciplineChecklist() {
+      for (let i = 0; i < disciplineState.length; i++) {
+        if (disciplineState[i]) toggleDisciplineTask(i);
+      }
+    }
+
+    // Initialize Everything on Window Load
+    window.onload = function () {
+      initThreeScene();
+      animate();
+      initTiltCards();
+      selectProtocol('focus');
+    };
+  </script>
+</body>
+</html>
